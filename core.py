@@ -83,7 +83,7 @@ def search(p, query="", cuisine="", max_price=None, min_rating=0, max_eta=None, 
         if p.get("city") and str(r.get("city", "")).lower() != p["city"].lower(): continue
         v = view(did, p)
         if int(d["spice_level"]) < min_spice: continue
-        if query.lower() not in (v["name"] + " " + v["restaurant"]).lower(): continue
+        if not all(w in (v["name"] + " " + v["restaurant"]).lower() for w in query.lower().split()): continue
         if cuisine.lower() not in str(pick(r, "cuisine", "cuisines", default="")).lower(): continue
         if max_price is not None and v["price"] > max_price: continue
         if v["rating"] < min_rating or (max_eta and v["eta_min"] > max_eta): continue

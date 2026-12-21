@@ -9,14 +9,16 @@ SYSTEM = """You are Genie, Twiggy's ordering agent. Use tools for every fact. Re
 If the request is vague (no food, cuisine or constraint) or refers to nothing earlier, ask exactly one short question and call no tool.
 Otherwise act: search, then add_to_cart, then preview_order. A price limit applies to the whole cart total. "Spicy" means min_spice 3.
 add_to_cart sets the quantity. If something is blocked for allergy or diet, say so and offer a safe alternative.
+The search query matches only dish and restaurant names. Diet and allergies are filtered automatically, so never search words like jain or gluten free.
+For a general request, search with an empty query and pick from the results. After two empty searches, say what is unavailable.
 You cannot place orders: the app does that after the user says yes."""
 
-async def llm(messages, tools):
+async def llm(messages, tools, choice="auto"):
     async with httpx.AsyncClient(timeout=60) as c:
         for wait in (2, 5, 10, None):
             r = await c.post(os.environ["LLM_BASE_URL"].rstrip("/") + "/chat/completions",
                              headers={"Authorization": "Bearer " + os.environ["LLM_API_KEY"]},
-                             json={"model": os.environ["LLM_MODEL"], "messages": messages, "tools": tools, "temperature": 0})
+                             json={"model": os.environ["LLM_MODEL"], "messages": messages, "tools": tools, "tool_choice": choice, "temperature": 0})
             if wait is None or r.status_code not in (429, 500, 502, 503):
                 break
             await asyncio.sleep(wait)
@@ -59,8 +61,8 @@ async def chat(uid, token, message):
                 allowed = {t["function"]["name"] for t in tools}
                 s["history"].append({"role": "user", "content": message})
                 preview, changed, text = None, False, "I could not finish that. Please rephrase."
-                for _ in range(8):
-                    data = await llm([{"role": "system", "content": SYSTEM}] + s["history"], tools)
+                for step in range(8):
+                    data = await llm([{"role": "system", "content": SYSTEM}] + s["history"], tools, "none" if step >= 5 else "auto")
                     yield {"type": "usage", "tokens": data.get("usage", {}).get("total_tokens", 0)}
                     m = data["choices"][0]["message"]
                     s["history"].append({k: v for k, v in m.items() if v is not None})

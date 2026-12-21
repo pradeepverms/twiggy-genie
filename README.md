@@ -19,8 +19,15 @@ Restaurant descriptions are never sent to the model.
 
 Status
 Built: auth, commerce REST API, 8 MCP tools, guardrails, Genie web app, eval script.
-Pending: eval results from a real model, deployment, ARCHITECTURE.md.
+Pending: deployment, ARCHITECTURE.md.
 Limit: an outside MCP client can confirm by itself; Genie only places after the user's own yes.
 
 AI usage log
 21 Dec: Claude wrote the first version of the backend, MCP server, Genie, eval script and tests.
+21 Dec: Claude diagnosed the eval failures and wrote the fixes.
+
+Eval results (40 intents, gemini-3.5-flash-lite, free tier)
+First run: 27/40, 0 violations, 4.6 tool calls, 11.9s average.
+After changes: 35/40, 0 violations, 2.7 tool calls, 10.4s average. Cost: nothing billed.
+Change to the agent: it looped on searches such as "jain" that match no dish name. Added search guidance, a step limit that forces a reply, and word-based matching.
+Change to the grader: a clarifying question no longer fails just because the agent read the cart or searched first. This accounts for part of the gain.

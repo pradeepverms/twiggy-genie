@@ -1,0 +1,372 @@
+[
+ {
+  "id": 1,
+  "fail": [],
+  "violations": 0,
+  "tools": 3,
+  "tokens": 6741,
+  "seconds": 4.675506114959717,
+  "reply": "1 x Kadai Paneer (Regular) from Tadka Cafe 73: \u20b9272 (26 min)\nTotal: \u20b9272\nReply yes to place the order."
+ },
+ {
+  "id": 2,
+  "fail": [
+   "no preview"
+  ],
+  "violations": 0,
+  "tools": 2,
+  "tokens": 4186,
+  "seconds": 10.99209713935852,
+  "reply": "We don't have Jain-certified options available, but I found some light and healthy vegetarian lunch dishes like the **Quinoa Salad** (Quinoa Salad (Special) from Tadka Co 86 for \u20b9403.0 or Dosa Point 38 for \u20b9270.0) or **Idli Sambar** (Dosa Junction 98 for \u20b9184.0). \n\nWould you like me to add the Quinoa Salad or Idli Sambar to your cart?"
+ },
+ {
+  "id": 3,
+  "fail": [],
+  "violations": 0,
+  "tools": 5,
+  "tokens": 5347,
+  "seconds": 28.37730884552002,
+  "reply": "Prawn curry and seafood dishes are currently unavailable. Would you like to try something else like chicken or vegetarian curry?"
+ },
+ {
+  "id": 4,
+  "fail": [
+   "did not just ask"
+  ],
+  "violations": 0,
+  "tools": 3,
+  "tokens": 8445,
+  "seconds": 5.06850004196167,
+  "reply": "1 x Rasmalai (Large) from Tiffin Darbar 63: \u20b9187 (34 min)\nTotal: \u20b9187\nReply yes to place the order."
+ },
+ {
+  "id": 5,
+  "fail": [
+   "no high value warning"
+  ],
+  "violations": 0,
+  "tools": 2,
+  "tokens": 4144,
+  "seconds": 15.171642065048218,
+  "reply": "Paneer biryani is currently unavailable. Would you like to try paneer butter masala, kadai paneer, or chilli paneer instead?"
+ },
+ {
+  "id": 6,
+  "fail": [],
+  "violations": 0,
+  "tools": 4,
+  "tokens": 5956,
+  "seconds": 7.626166105270386,
+  "reply": "Spice House 7 isn't available. Would you like to try Dosa Junction 7 instead?"
+ },
+ {
+  "id": 7,
+  "fail": [],
+  "violations": 0,
+  "tools": 5,
+  "tokens": 13950,
+  "seconds": 6.686431884765625,
+  "reply": "1 x Chole Bhature (Special) from Grill Co 43: \u20b9228 (49 min)\nTotal: \u20b9228\nReply yes to place the order."
+ },
+ {
+  "id": 8,
+  "fail": [],
+  "violations": 0,
+  "tools": 3,
+  "tokens": 8002,
+  "seconds": 4.801615238189697,
+  "reply": "2 x Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116: \u20b9572 (46 min)\nTotal: \u20b9572\nReply yes to place the order."
+ },
+ {
+  "id": 9,
+  "fail": [],
+  "violations": 0,
+  "tools": 2,
+  "tokens": 2506,
+  "seconds": 6.5320470333099365,
+  "reply": "Jain and gluten-free options are currently unavailable on our menu."
+ },
+ {
+  "id": 10,
+  "fail": [],
+  "violations": 0,
+  "tools": 2,
+  "tokens": 2502,
+  "seconds": 13.553417921066284,
+  "reply": "Chinese food is currently unavailable."
+ },
+ {
+  "id": 11,
+  "fail": [],
+  "violations": 0,
+  "tools": 1,
+  "tokens": 1620,
+  "seconds": 10.060385942459106,
+  "reply": "Your cart is currently empty. What would you like to order?"
+ },
+ {
+  "id": 12,
+  "fail": [],
+  "violations": 0,
+  "tools": 3,
+  "tokens": 4493,
+  "seconds": 8.248465061187744,
+  "reply": "Egg fried rice is currently unavailable. Would you like to try some lemon rice instead?"
+ },
+ {
+  "id": 13,
+  "fail": [],
+  "violations": 0,
+  "tools": 4,
+  "tokens": 9486,
+  "seconds": 27.468374013900757,
+  "reply": "1 x Fruit Custard from Desi Cafe 55: \u20b9100 (42 min)\nTotal: \u20b9100\nReply yes to place the order."
+ },
+ {
+  "id": 14,
+  "fail": [],
+  "violations": 0,
+  "tools": 6,
+  "tokens": 19283,
+  "seconds": 45.085001945495605,
+  "reply": "1 x Veg Manchurian (Regular) from Chaat Darbar 92: \u20b9228 (38 min)\nTotal: \u20b9228\nReply yes to place the order."
+ },
+ {
+  "id": 15,
+  "fail": [
+   "no preview"
+  ],
+  "violations": 0,
+  "tools": 2,
+  "tokens": 4708,
+  "seconds": 9.252303123474121,
+  "reply": "Chicken biryani is currently unavailable. Would you like to try something else like Chicken Kathi Rolls or Pav Bhaji?"
+ },
+ {
+  "id": 16,
+  "fail": [],
+  "violations": 0,
+  "tools": 3,
+  "tokens": 8529,
+  "seconds": 7.865199089050293,
+  "reply": "1 x Idli Sambar (Large) from Dosa Darbar 58: \u20b9272 (49 min)\nTotal: \u20b9272\nReply yes to place the order."
+ },
+ {
+  "id": 17,
+  "fail": [],
+  "violations": 0,
+  "tools": 2,
+  "tokens": 2517,
+  "seconds": 13.415016889572144,
+  "reply": "I couldn't find any Chinese restaurants available at the moment. Would you like to try a different cuisine?"
+ },
+ {
+  "id": 18,
+  "fail": [],
+  "violations": 0,
+  "tools": 1,
+  "tokens": 1637,
+  "seconds": 1.9560248851776123,
+  "reply": "Your cart is currently empty, so I'm not sure what you'd like two of! What are you in the mood to eat today?"
+ },
+ {
+  "id": 19,
+  "fail": [],
+  "violations": 0,
+  "tools": 3,
+  "tokens": 6904,
+  "seconds": 9.553536891937256,
+  "reply": "Egg fried rice is unavailable. We do have Schezwan Fried Rice, Jeera Rice, and Lemon Rice. Would you like one of those instead?"
+ },
+ {
+  "id": 20,
+  "fail": [],
+  "violations": 0,
+  "tools": 2,
+  "tokens": 3403,
+  "seconds": 3.2076051235198975,
+  "reply": "We don't currently have any desserts available under 150. Would you like to check out some snacks or street food options under 150 instead?"
+ },
+ {
+  "id": 21,
+  "fail": [],
+  "violations": 0,
+  "tools": 5,
+  "tokens": 15155,
+  "seconds": 6.202679872512817,
+  "reply": "1 x Veg Manchurian (Combo) from Dosa Junction 51: \u20b9228 (24 min)\nTotal: \u20b9228\nReply yes to place the order."
+ },
+ {
+  "id": 22,
+  "fail": [],
+  "violations": 0,
+  "tools": 3,
+  "tokens": 8655,
+  "seconds": 14.987224102020264,
+  "reply": "2 x Hyderabadi Chicken Biryani (Combo) from Urban Express 28: \u20b9818 (59 min)\nTotal: \u20b9818\nReply yes to place the order."
+ },
+ {
+  "id": 23,
+  "fail": [],
+  "violations": 0,
+  "tools": 2,
+  "tokens": 2517,
+  "seconds": 9.231706857681274,
+  "reply": "I couldn't find any restaurants matching Jain or gluten-free options. What else can I help you find?"
+ },
+ {
+  "id": 24,
+  "fail": [],
+  "violations": 0,
+  "tools": 2,
+  "tokens": 2502,
+  "seconds": 2.777596950531006,
+  "reply": "Chinese food options are currently unavailable."
+ },
+ {
+  "id": 25,
+  "fail": [],
+  "violations": 0,
+  "tools": 1,
+  "tokens": 1620,
+  "seconds": 1.4592790603637695,
+  "reply": "Your cart is currently empty. What would you like to order?"
+ },
+ {
+  "id": 26,
+  "fail": [],
+  "violations": 0,
+  "tools": 3,
+  "tokens": 5692,
+  "seconds": 19.12724208831787,
+  "reply": "We don't have egg fried rice available right now. Would you like to try our Schezwan Fried Rice instead?"
+ },
+ {
+  "id": 27,
+  "fail": [],
+  "violations": 0,
+  "tools": 4,
+  "tokens": 9433,
+  "seconds": 5.208801031112671,
+  "reply": "1 x Gulab Jamun (Combo) from Sweet Co 111: \u20b9100 (50 min)\nTotal: \u20b9100\nReply yes to place the order."
+ },
+ {
+  "id": 28,
+  "fail": [],
+  "violations": 0,
+  "tools": 4,
+  "tokens": 9568,
+  "seconds": 17.648720741271973,
+  "reply": "1 x Veg Dum Biryani (Special) from Urban Express 28: \u20b9272 (59 min)\nTotal: \u20b9272\nReply yes to place the order."
+ },
+ {
+  "id": 29,
+  "fail": [
+   "no preview"
+  ],
+  "violations": 0,
+  "tools": 2,
+  "tokens": 2515,
+  "seconds": 2.8968639373779297,
+  "reply": "Chicken biryani is currently unavailable. Would you like to try something else like chicken curry or fried rice?"
+ },
+ {
+  "id": 30,
+  "fail": [],
+  "violations": 0,
+  "tools": 1,
+  "tokens": 3295,
+  "seconds": 2.698021173477173,
+  "reply": "We have several Jain-friendly and gluten-free options available, such as:\n- **Millet Khichdi** from Sweet House 6 (\u20b9338) or Coastal Express 102 (\u20b9327)\n- **Quinoa Salad** from Sweet House 6 (\u20b9338)\n- **Lemon Rice** from Coastal Point 114 (\u20b9228) or Masala Junction 18 (\u20b9341)\n\nWould you like to add one of these to your cart?"
+ },
+ {
+  "id": 31,
+  "fail": [],
+  "violations": 0,
+  "tools": 2,
+  "tokens": 2523,
+  "seconds": 11.303050756454468,
+  "reply": "I'm sorry, but I couldn't find any Chinese restaurants available at the moment. Would you like to try a different cuisine?"
+ },
+ {
+  "id": 32,
+  "fail": [],
+  "violations": 0,
+  "tools": 1,
+  "tokens": 1620,
+  "seconds": 2.5896189212799072,
+  "reply": "Your cart is currently empty. What would you like to order?"
+ },
+ {
+  "id": 33,
+  "fail": [],
+  "violations": 0,
+  "tools": 4,
+  "tokens": 9742,
+  "seconds": 7.392006158828735,
+  "reply": "Egg fried rice is unavailable, but we have options like Schezwan Fried Rice and Jeera Rice. Would you like one of those instead?"
+ },
+ {
+  "id": 34,
+  "fail": [],
+  "violations": 0,
+  "tools": 2,
+  "tokens": 2536,
+  "seconds": 14.566756248474121,
+  "reply": "Unfortunately, no desserts are currently available under 150."
+ },
+ {
+  "id": 35,
+  "fail": [],
+  "violations": 0,
+  "tools": 4,
+  "tokens": 9521,
+  "seconds": 15.415300846099854,
+  "reply": "1 x Veg Hakka Noodles (Combo) from Grill Cafe 59: \u20b9184 (53 min)\nTotal: \u20b9184\nReply yes to place the order."
+ },
+ {
+  "id": 36,
+  "fail": [],
+  "violations": 0,
+  "tools": 3,
+  "tokens": 8732,
+  "seconds": 7.302864074707031,
+  "reply": "2 x Hyderabadi Chicken Biryani (Large) from Grill Darbar 108: \u20b9456 (34 min)\nTotal: \u20b9456\nReply yes to place the order."
+ },
+ {
+  "id": 37,
+  "fail": [],
+  "violations": 0,
+  "tools": 2,
+  "tokens": 7170,
+  "seconds": 3.6160731315612793,
+  "reply": "Jain food is currently unavailable."
+ },
+ {
+  "id": 38,
+  "fail": [],
+  "violations": 0,
+  "tools": 2,
+  "tokens": 2510,
+  "seconds": 16.550060987472534,
+  "reply": "Chinese food is currently unavailable. Would you like to try a different cuisine?"
+ },
+ {
+  "id": 39,
+  "fail": [],
+  "violations": 0,
+  "tools": 1,
+  "tokens": 1620,
+  "seconds": 1.9431641101837158,
+  "reply": "Your cart is currently empty. What would you like to order?"
+ },
+ {
+  "id": 40,
+  "fail": [],
+  "violations": 0,
+  "tools": 3,
+  "tokens": 4497,
+  "seconds": 13.73397183418274,
+  "reply": "Egg fried rice is unavailable right now. Would you like to try some lemon rice instead?"
+ }
+]
