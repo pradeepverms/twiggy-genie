@@ -1,11 +1,11 @@
-import json, os, sqlite3, uvicorn
+import json, os, uvicorn
 from typing import Optional
 from pydantic import BaseModel
 from mcp.server.fastmcp import FastMCP, Context
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.requests import Request
 from starlette.responses import JSONResponse
-import core, genie
+import core, db, genie
 from starlette.responses import FileResponse, StreamingResponse
 
 mcp = FastMCP("twiggy", stateless_http=True, json_response=True,
@@ -73,7 +73,7 @@ def api(path, fn):
     @mcp.custom_route(path, methods=["POST"])
     async def handler(req: Request):
         try: return JSONResponse({"token": fn(await req.json())})
-        except sqlite3.IntegrityError: return JSONResponse({"error": "Email already registered"}, 409)
+        except db.Duplicate: return JSONResponse({"error": "Email already registered"}, 409)
         except (ValueError, KeyError, TypeError, AttributeError) as e: return JSONResponse({"error": str(e)}, 400)
 
 def signup(b):

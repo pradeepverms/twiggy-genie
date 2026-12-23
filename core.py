@@ -1,19 +1,11 @@
 """All business rules live here, so no prompt or client can bypass them."""
-import hashlib, json, os, secrets, sqlite3, threading, time
+import hashlib, json, os, secrets, threading, time
 from datetime import datetime, timedelta, timezone
 from math import cos, hypot, radians
 from statistics import mean
+from db import DB
 
 LOCK = threading.RLock()
-DB = sqlite3.connect(os.getenv("TWIGGY_DB", "twiggy.db"), check_same_thread=False)
-DB.executescript("""
-create table if not exists users(id integer primary key, email text unique, pw text, profile text);
-create table if not exists tokens(hash text primary key, user_id int);
-create table if not exists carts(user_id int, dish_id text, qty int, primary key(user_id,dish_id));
-create table if not exists confirms(id text primary key, user_id int, cart_hash text, expires real, used int default 0, asked int default 0);
-create table if not exists orders(id text primary key, user_id int, items text, total real, created real, cancelled int default 0);
-""")
-
 def _load(name):
     with open(os.path.join(os.getenv("TWIGGY_DATA", "data"), name), encoding="utf-8") as f:
         return json.load(f)
@@ -112,7 +104,7 @@ def set_item(uid, p, did, qty):
             check(did, p)
             if any(i["restaurant_id"] != view(did)["restaurant_id"] for i in cart(uid)["items"]):
                 raise Refused("Cart has another restaurant; remove those items first (quantity 0)")
-            DB.execute("insert or replace into carts values(?,?,?)", (uid, did, qty))
+            DB.execute("insert into carts values(?,?,?) on conflict(user_id,dish_id) do update set qty=excluded.qty", (uid, did, qty))
         return cart(uid)
 
 def _checked(uid, p):
@@ -177,7 +169,7 @@ def create_user(profile, email=None, password=None):
     p = {k: profile.get(k) for k in ("diet", "city", "budget", "address", "lat", "lng")} | {"allergens": a}
     pw = _pw(password, secrets.token_hex(16)) if password else None
     with LOCK, DB:
-        uid = DB.execute("insert into users(email,pw,profile) values(?,?,?)", (email, pw, json.dumps(p))).lastrowid
+        uid = DB.execute("insert into users(email,pw,profile) values(?,?,?) returning id", (email, pw, json.dumps(p))).fetchone()[0]
     return new_token(uid)
 
 def login(email, password):
