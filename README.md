@@ -14,7 +14,7 @@ Test token
     curl -X POST localhost:8000/api/eval/token -H 'content-type: application/json' -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 
 Behaviour
-add_to_cart sets the quantity; 0 removes the dish. Restaurants follow open_hours in IST, including overnight hours.
+add_to_cart sets the quantity; 0 removes the dish. Restaurants follow the is_open flag. Set ENFORCE_HOURS=1 to also enforce open_hours in IST.
 Restaurant descriptions are never sent to the model.
 
 Status

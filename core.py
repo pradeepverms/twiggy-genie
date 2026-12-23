@@ -51,7 +51,7 @@ def is_open(r):
     start, end = r["open_hours"].split("-")
     now = clock()
     inside = start <= now < end if start < end else now >= start or now < end
-    return r["is_open"] and inside
+    return r["is_open"] and (inside or os.getenv("ENFORCE_HOURS") != "1")
 
 def eta(r, dish, p):
     lat, lng = (p["lat"], p["lng"]) if p.get("lat") and p.get("lng") else CENTRE[r["city"]]
