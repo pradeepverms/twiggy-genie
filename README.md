@@ -33,3 +33,15 @@ Change to the agent: it looped on searches such as "jain" that match no dish nam
 Change to the grader: a clarifying question no longer fails just because the agent read the cart or searched first. This accounts for part of the gain.
 
 MCP check: tools/list on the live server returns the 8 tools with input and output schemas. place_order with an unknown confirmation_id returns "Invalid or expired confirmation_id".
+
+Latest eval: 36/40, 0 violations, 2.9 tool calls, 4.9s average latency (gemini-3.5-flash-lite, free tier).
+Remaining failures: intents 5, 15 and 29 ask for biryani that does not exist as a safe, open dish for that profile, and the agent says so. Intent 2 (jain lunch) lists options and asks instead of previewing.
+I left these failures as they are, because changing the app to pass them would not make it more correct.
+Instruction changes after reviewing evals: ask when no dish, cuisine or meal type is named, and never claim search results break the diet.
+Bonus: Hinglish. Genie replies in Hinglish when the user writes it, and accepts haan kar do, theek hai and bilkul as a yes. The order summary text is still English.
+
+Latest eval: 36/40, 0 violations, 2.9 tool calls, 4.9s average latency (gemini-3.5-flash-lite, free tier).
+Remaining failures: intents 5, 15 and 29 ask for biryani that does not exist as a safe, open dish for that profile, and the agent says so. Intent 2 (jain lunch) lists options and asks instead of previewing.
+I left these failures as they are, because changing the app to pass them would not make it more correct.
+Instruction changes after reviewing evals: ask when no dish, cuisine or meal type is named, and never claim search results break the diet.
+Bonus: Hinglish. Genie replies in Hinglish when the user writes it, and accepts haan kar do, theek hai and bilkul as a yes. The order summary text is still English.
