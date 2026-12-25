@@ -1,22 +1,75 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Twiggy Genie</title>
-<style>:root{color-scheme:light dark}[hidden]{display:none!important}body{font-family:system-ui;max-width:900px;margin:auto;padding:16px}main{display:flex;gap:16px;flex-wrap:wrap}section{flex:2;min-width:280px}aside{flex:1;min-width:220px}div,pre{white-space:pre-wrap}input,select,button{padding:8px;margin:3px}.t{opacity:.6;font-size:13px}</style>
-<h2>Twiggy Genie</h2>
-<div id="auth"><input id="email" placeholder="Email"><input id="password" type="password" placeholder="Password (8+)"><br>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Twiggy Genie</title>
+<style>
+:root{color-scheme:light dark;--a:hsl(16 95% 54%);--b:hsl(338 82% 54%);--bg:light-dark(hsl(30 40% 97%),hsl(240 10% 8%));--card:light-dark(white,hsl(240 8% 13%));--ink:light-dark(hsl(240 10% 12%),hsl(30 20% 94%));--mute:light-dark(hsl(240 5% 42%),hsl(240 5% 65%));--line:light-dark(hsl(30 20% 88%),hsl(240 6% 22%));--soft:light-dark(hsl(24 100% 95%),hsl(16 30% 18%))}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--a),var(--b));color:white;padding:14px 20px;display:flex;align-items:center;gap:10px}
+header b{font-size:22px;letter-spacing:-.5px}
+header span{background:rgba(255,255,255,.25);padding:3px 10px;border-radius:99px;font-size:13px}
+header button{margin-left:auto}
+.wrap{max-width:1000px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.hero{text-align:center;margin:18px 0 22px}
+.hero h1{margin:0 0 6px;font-size:32px;background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--mute)}
+.form{max-width:560px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .full{grid-column:1/-1}
+input,select{padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;width:100%}
+input:focus,select:focus{outline:2px solid var(--a)}
+button{padding:11px 18px;border-radius:12px;border:0;font:inherit;font-weight:600;cursor:pointer;color:white;background:linear-gradient(135deg,var(--a),var(--b))}
+button.ghost{background:transparent;color:inherit;border:1px solid var(--line)}
+header button.ghost{border-color:rgba(255,255,255,.6);color:white}
+button:disabled{opacity:.5;cursor:wait}
+.actions{display:flex;gap:10px}.actions button{flex:1}
+main{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+@media(max-width:720px){main{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+.chat{display:flex;flex-direction:column;height:70vh;min-height:420px}
+.log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;line-height:1.4}
+.me{align-self:flex-end;background:linear-gradient(135deg,var(--a),var(--b));color:white;border-bottom-right-radius:4px}
+.bot{align-self:flex-start;background:var(--soft);border-bottom-left-radius:4px}
+.t{align-self:flex-start;font-size:12px;color:var(--mute);background:var(--bg);border:1px solid var(--line);padding:3px 10px;border-radius:99px;font-family:ui-monospace,monospace;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.chips button{background:var(--soft);color:inherit;font-weight:500;padding:6px 12px;border-radius:99px;font-size:13px}
+.bar{display:flex;gap:8px}
+.cartrow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.cartrow small{display:block;color:var(--mute)}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-top:12px}
+.empty{color:var(--mute)}
+h3{margin:0 0 10px}
+</style>
+<header><b>Twiggy</b><span>Genie</span><button class="ghost" id="logout" hidden>Log out</button></header>
+<div class="wrap">
+<div id="auth"><div class="hero"><h1>Order food by just asking</h1><p>Safe for your diet and allergies. Nothing is ordered until you say yes.</p></div>
+<div class="card"><div class="form">
+<input class="full" id="email" placeholder="Email" autocomplete="email"><input class="full" id="password" type="password" placeholder="Password (8+ characters)">
 <select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select>
 <select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select>
-<input id="allergens" placeholder="Allergens, comma separated"><input id="budget" type="number" placeholder="Budget"><input id="address" placeholder="Address"><br>
-<button id="signup">Sign up</button><button id="login">Log in</button></div>
-<main id="app" hidden><section><div id="log"></div><input id="msg" placeholder="What would you like?"><button id="send">Send</button></section><aside><b>Cart</b><div id="cart">Empty</div></aside></main>
+<input id="allergens" placeholder="Allergens, comma separated"><input id="budget" type="number" placeholder="Budget in rupees">
+<input class="full" id="address" placeholder="Delivery address">
+<div class="full actions"><button id="signup">Sign up</button><button id="login" class="ghost">Log in</button></div></div></div></div>
+<main id="app" hidden>
+<section class="card chat"><div class="log" id="log"></div>
+<div class="chips"><button>spicy dinner under 300</button><button>ek masala dosa chahiye</button><button>light lunch</button><button>make it two</button></div>
+<div class="bar"><input id="msg" placeholder="What would you like?"><button id="send">Send</button></div></section>
+<aside class="card"><h3>Your cart</h3><div id="cart" class="empty">Empty</div><div class="total" id="total" hidden></div></aside>
+</main></div>
 <script>
 const $=id=>document.getElementById(id);let token;
 const headers=()=>({"Content-Type":"application/json",...(token&&{Authorization:"Bearer "+token})});
-function line(text,cls){const d=document.createElement("div");d.textContent=text;d.className=cls||"";$("log").append(d)}
+function line(text,cls){const d=document.createElement("div");d.textContent=text;d.className=cls;$("log").append(d);$("log").scrollTop=$("log").scrollHeight}
 async function auth(path){const body={email:$("email").value,password:$("password").value,profile:{diet:$("diet").value,city:$("city").value,allergens:$("allergens").value.split(",").map(x=>x.trim()).filter(Boolean),budget:+$("budget").value||null,address:$("address").value}};
-const r=await(await fetch(path,{method:"POST",headers:headers(),body:JSON.stringify(body)})).json();if(!r.token)return alert(r.error);token=r.token;$("auth").hidden=true;$("app").hidden=false;cart()}
-async function cart(){const c=await(await fetch("/api/cart",{headers:headers()})).json();$("cart").textContent=c.items.map(i=>i.qty+" x "+i.name+" ₹"+i.price*i.qty).join("\n")+"\nTotal ₹"+c.total}
-async function send(){const message=$("msg").value.trim();if(!message)return;$("msg").value="";$("send").disabled=true;line("You: "+message);
+const r=await(await fetch(path,{method:"POST",headers:headers(),body:JSON.stringify(body)})).json();if(!r.token)return alert(r.error);token=r.token;$("auth").hidden=true;$("app").hidden=false;$("logout").hidden=false;line("Hi! Tell me what you feel like eating. I keep to your diet and allergies.","msg bot");cart()}
+async function cart(){const c=await(await fetch("/api/cart",{headers:headers()})).json();const box=$("cart");box.replaceChildren();box.className=c.items.length?"":"empty";
+if(!c.items.length){box.textContent="Empty";$("total").hidden=true;return}
+for(const i of c.items){const row=document.createElement("div");row.className="cartrow";const l=document.createElement("div");l.textContent=i.qty+" x "+i.name;const s=document.createElement("small");s.textContent=i.restaurant+" · "+i.eta_min+" min";l.append(s);const p=document.createElement("div");p.textContent="₹"+i.price*i.qty;row.append(l,p);box.append(row)}
+$("total").hidden=false;$("total").textContent="";const a=document.createElement("span");a.textContent="Total";const b=document.createElement("span");b.textContent="₹"+c.total;$("total").append(a,b)}
+async function send(text){const message=(text||$("msg").value).trim();if(!message)return;$("msg").value="";$("send").disabled=true;line(message,"msg me");
 try{const res=await fetch("/api/chat",{method:"POST",headers:headers(),body:JSON.stringify({message})});const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();let buf="";
 for(;;){const{value,done}=await reader.read();if(done)break;buf+=value;const parts=buf.split("\n\n");buf=parts.pop();
-for(const p of parts){const e=JSON.parse(p.slice(6));if(e.type==="text")line("Genie: "+e.text);if(e.type==="tool"){line((e.ok?"✓ ":"✗ ")+e.name+" "+(e.args||""),"t");cart()}}}}finally{$("send").disabled=false;cart()}}
-$("signup").onclick=()=>auth("/api/signup");$("login").onclick=()=>auth("/api/login");$("send").onclick=send;$("msg").onkeydown=e=>{if(e.key==="Enter")send()};
-</script>
+for(const p of parts){const e=JSON.parse(p.slice(6));if(e.type==="text")line(e.text,"msg bot");if(e.type==="tool"){line((e.ok?"✓ ":"✗ ")+e.name+" "+(e.args||""),"t");cart()}}}}finally{$("send").disabled=false;cart();$("msg").focus()}}
+$("signup").onclick=()=>auth("/api/signup");$("login").onclick=()=>auth("/api/login");$("send").onclick=()=>send();$("logout").onclick=()=>location.reload();
+$("msg").onkeydown=e=>{if(e.key==="Enter")send()};
+document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>send(b.textContent));
+</script></html>
